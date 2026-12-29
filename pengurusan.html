@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pengurusan OPR dan PAJSK</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101215">
+<link rel="icon" href="img/logo.png">
+<link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/gaya.css?v=19">
+<script>try{localStorage.getItem('koku-sisi')==='1'&&document.documentElement.classList.add('sempit');localStorage.getItem('koku-tema')==='cerah'&&(document.documentElement.dataset.tema='cerah')}catch{}</script>
+</head>
+<body class="urus">
+<header class="atas">
+  <a class="jenama" href="index.html"><img src="img/logo.png" alt="Lencana sekolah" width="30" height="36"><span><b>Kokurikulum</b><small data-sekolah></small></span></a>
+  <button type="button" id="lipat" aria-label="Kecilkan menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button>
+  <nav class="menu" aria-label="Menu pengurusan">
+    <p>Dashboard</p>
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8Z"/></svg><span>Utama</span></a>
+    <p>Pengurusan</p>
+    <a href="#opr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 17v-3M12 17v-5M15 17v-2"/></svg><span>OPR</span></a>
+    <a href="#pajsk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.5 10 5 3h5l2 4 2-4h5l-3.5 7M12 12.5l.9 1.7 1.8.3-1.3 1.3.3 1.9-1.7-.9-1.7.9.3-1.9-1.3-1.3 1.8-.3Z"/></svg><span>PAJSK</span></a>
+  </nav>
+  <div class="kakiSisi">
+    <button type="button" id="tema"><svg class="keCerah" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg><svg class="keGelap" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500Z"/></svg><span class="keCerah">Tema cerah</span><span class="keGelap">Tema gelap</span></button>
+    <div class="kadStatus"><i class="titikHidup" id="titikHidup" aria-hidden="true"></i><p><b id="sambungan"></b><span id="sambunganKet"></span></p></div>
+    <button type="button" class="btn garis" id="keluar" hidden>Log keluar</button>
+  </div>
+</header>
+<p id="demo" class="demo" hidden><span><b>Mod demo.</b> Rekod disimpan dalam pelayar ini sahaja dan tidak dikongsi dengan guru lain. Jangan masukkan data murid sebenar.</span> <button type="button" id="contoh">Isi rekod contoh</button></p>
+
+<main>
+  <section id="masuk" class="jalur" hidden>
+    <form id="borangMasuk">
+      <h1>Pengurusan OPR dan PAJSK</h1>
+      <p>Masukkan PIN guru untuk membuka rekod.</p>
+      <label for="pin">PIN guru</label>
+      <input id="pin" type="password" autocomplete="off" required>
+      <p class="ralat" role="alert"></p>
+      <button class="btn">Buka rekod</button>
+    </form>
+  </section>
+
+  <section id="pOpr" class="jalur" hidden>
+    <div class="pitaHal"><h1>One Page Report</h1><button type="button" class="btn" id="oprBaru">Tambah OPR</button></div>
+    <div class="tapis">
+      <input id="oprCari" type="search" placeholder="Cari tajuk, unit atau guru" aria-label="Cari OPR">
+      <select id="oprKat" aria-label="Tapis kategori"></select>
+      <span id="oprBil" class="bil"></span>
+    </div>
+    <ul id="oprSenarai"></ul>
+  </section>
+
+  <section id="pBorangOpr" class="jalur" hidden>
+    <div class="pitaHal">
+      <button type="button" class="btn kecil" data-kembali>Kembali ke senarai</button>
+      <div><button type="button" class="btn kecil bahaya" id="oprPadam">Padam</button><button type="button" class="btn kecil" id="oprCetak">Cetak atau simpan PDF</button><button class="btn" form="borangOpr" id="oprSimpan">Simpan OPR</button></div>
+    </div>
+    <div class="dua">
+      <form id="borangOpr" autocomplete="off"></form>
+      <div class="pratonton"><article id="a4" aria-label="Pratonton OPR"></article></div>
+    </div>
+  </section>
+
+  <section id="pPajsk" class="jalur" hidden>
+    <div class="pitaHal"><h1>Rekod PAJSK</h1><div><button type="button" class="btn kecil" id="pajskRamai">Tambah ramai murid</button><button type="button" class="btn" id="pajskBaru">Tambah murid</button></div></div>
+    <dl id="pajskRingkas"></dl>
+    <div class="tapis">
+      <input id="pajskCari" type="search" placeholder="Cari nama murid atau unit" aria-label="Cari murid">
+      <select id="pajskKelas" aria-label="Tapis kelas"></select>
+      <span id="pajskBil" class="bil"></span>
+      <button type="button" class="btn kecil" id="pajskCsv">Muat turun CSV</button><button type="button" class="btn kecil" id="pajskCetak">Cetak</button>
+    </div>
+    <h2 class="cetakSahaja" id="pajskTajuk"></h2>
+    <div class="tatal"><table id="pajskJadual"></table></div>
+    <button type="button" class="btn kecil" id="pajskLagi" hidden>Tunjuk lagi</button>
+    <p class="nota">Skor setiap bidang daripada 110: kehadiran 40, jawatan 10, peringkat 20, komitmen 10, khidmat sumbangan 10, pencapaian 20. Jumlah ialah purata dua bidang terbaik campur bonus ekstrakurikulum. Sahkan dengan garis panduan KPM semasa sebelum markah rasmi dimasukkan ke sistem KPM.</p>
+  </section>
+
+  <section id="pBorangPajsk" class="jalur" hidden>
+    <div class="pitaHal">
+      <button type="button" class="btn kecil" data-kembali>Kembali ke senarai</button>
+      <div><button type="button" class="btn kecil bahaya" id="pajskPadam">Padam</button><button class="btn" form="borangPajsk" id="pajskSimpan">Simpan markah</button></div>
+    </div>
+    <form id="borangPajsk" autocomplete="off"></form>
+  </section>
+</main>
+
+<dialog id="ramai" aria-labelledby="ramaiTajuk">
+  <form id="borangRamai">
+    <h2 id="ramaiTajuk">Tambah ramai murid</h2>
+    <p>Salin lajur Nama dan Kelas dari Excel atau Google Sheet, kemudian tampal di sini. Satu murid satu baris.</p>
+    <label for="ramaiTeks">Nama dan kelas</label>
+    <textarea id="ramaiTeks" rows="9" placeholder="Nama Murid&#9;4 Delima" required></textarea>
+    <p id="ramaiInfo" role="status"></p>
+    <div class="kumpulan"><button type="button" class="btn kecil" id="ramaiBatal">Batal</button><button class="btn" id="ramaiSimpan">Tambah murid</button></div>
+  </form>
+</dialog>
+<div id="makluman" role="status"></div>
+<script src="js/config.js?v=19"></script>
+<script src="js/simpanan.js?v=19"></script>
+<script src="js/gerak.js?v=19"></script>
+<script src="js/pengurusan.js?v=19"></script>
+</body>
+</html>

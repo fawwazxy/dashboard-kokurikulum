@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard Kokurikulum</title>
+<meta name="description" content="Pautan, takwim dan peratus kehadiran bulanan kokurikulum SK Sungai Ramal Dalam.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101215">
+<link rel="icon" href="img/logo.png">
+<link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/gaya.css?v=19">
+<script>try{localStorage.getItem('koku-sisi')==='1'&&document.documentElement.classList.add('sempit');localStorage.getItem('koku-tema')==='cerah'&&(document.documentElement.dataset.tema='cerah')}catch{}</script>
+</head>
+<body>
+<a class="langkau" href="#utama">Terus ke kandungan</a>
+
+<header class="atas">
+  <a class="jenama" href="#utama"><img src="img/logo.png" alt="Lencana sekolah" width="30" height="36"><span><b>Kokurikulum</b><small data-sekolah></small></span></a>
+  <button type="button" id="lipat" aria-label="Kecilkan menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button>
+  <nav class="menu" aria-label="Menu utama">
+    <p>Dashboard</p>
+    <a href="#utama" aria-current><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8Z"/></svg><span>Utama</span></a>
+    <a href="#pautan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17"/></svg><span>Pautan</span></a>
+    <a href="#aktiviti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2.500 3H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg><span>Aktiviti</span></a>
+    <a href="#kehadiran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg><span>Kehadiran</span><em id="lencana"></em></a>
+    <a href="#takwim"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17.5h2"/></svg><span>Takwim</span></a>
+    <p>Pengurusan</p>
+    <a href="pengurusan.html#opr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 17v-3M12 17v-5M15 17v-2"/></svg><span>OPR</span></a>
+    <a href="pengurusan.html#pajsk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.5 10 5 3h5l2 4 2-4h5l-3.5 7M12 12.5l.9 1.7 1.8.3-1.3 1.3.3 1.9-1.7-.9-1.7.9.3-1.9-1.3-1.3 1.8-.3Z"/></svg><span>PAJSK</span></a>
+  </nav>
+  <div class="kakiSisi">
+    <button type="button" id="tema"><svg class="keCerah" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg><svg class="keGelap" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500Z"/></svg><span class="keCerah">Tema cerah</span><span class="keGelap">Tema gelap</span></button>
+    <div class="kadStatus"><i class="titikHidup" id="titikHidup" aria-hidden="true"></i><p><b>Google Sheet</b><span id="status" role="status" data-status></span></p><button type="button" data-segar aria-label="Kemas kini data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.300-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.300 4L20 15M20 20v-5h-5"/></svg></button></div>
+  </div>
+</header>
+
+<main>
+  <div class="palangAtas kepalaHal">
+    <div><h1>Dashboard Kokurikulum <span data-tahun></span></h1><p id="seterusnya"></p></div>
+    <p id="hariIni"></p>
+    <div class="carian">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg>
+      <input id="cari" type="search" placeholder="Cari button atau unit" aria-label="Cari button atau unit" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="hasil" hidden></ul>
+    </div>
+  </div>
+
+  <section id="utama" class="jalur">
+        <div class="kpi" role="group" aria-label="Pilih kategori untuk carta">
+      <button type="button" class="kadUtama" data-hero="SEMUA" aria-pressed="true">
+        <i class="tolok" aria-hidden="true"><svg viewBox="0 0 120 108"><path class="trek" pathLength="100" d="M24.600 95.400A50 50 0 1 1 95.400 95.400"/><path class="isi" pathLength="100" d="M24.600 95.400A50 50 0 1 1 95.400 95.400"/></svg></i>
+        <strong>–</strong>
+        <span class="nama">Purata kehadiran semua unit</span>
+        <span class="fakta" id="fakta"></span>
+      </button>
+      <button type="button" data-hero="UB" aria-pressed="false" style="--k:var(--UB)"><span class="nama">Unit Beruniform</span><strong>–</strong><em></em><i class="denyut" aria-hidden="true"></i></button>
+      <button type="button" data-hero="KP" aria-pressed="false" style="--k:var(--KP)"><span class="nama">Kelab dan Persatuan</span><strong>–</strong><em></em><i class="denyut" aria-hidden="true"></i></button>
+      <button type="button" data-hero="SP" aria-pressed="false" style="--k:var(--SP)"><span class="nama">Sukan dan Permainan</span><strong>–</strong><em></em><i class="denyut" aria-hidden="true"></i></button>
+    </div>
+    <div class="analisis tiga">
+      <div class="panel">
+        <div id="kemajuan" class="kemajuan" aria-hidden="true"><i></i></div>
+        <div class="baris"><h2 id="tajukHero"></h2><div class="segmen" id="modHero" role="group" aria-label="Jenis carta"><button type="button" data-mod="bulan">Bulanan</button><button type="button" data-mod="banding">Banding kategori</button></div></div>
+        <div id="cartaHero" class="carta"></div>
+        <div class="kakiCarta"><ul id="legenda" class="legenda"></ul><span data-status></span></div>
+      </div>
+      <div class="panel">
+        <div class="baris"><h2>Kedudukan unit</h2><div class="segmen" id="arahUnit" role="group" aria-label="Susunan unit"><button type="button" data-arah="atas">Tertinggi</button><button type="button" data-arah="bawah">Terendah</button></div></div>
+        <ol id="kedudukan"></ol>
+      </div>
+      <div class="panel sorotan"><h2>Sorotan</h2><dl id="angka"></dl><a class="btn kecil hadir" id="bukaAnalisis" href="#kehadiran" data-kat="SEMUA">Buka analisis penuh</a></div>
+    </div>
+  </section>
+
+  <section id="pautan" class="jalur">
+    <h2>Pautan Utama</h2>
+    <div class="grid utama" id="gridUtama"></div>
+  </section>
+
+  <section id="aktiviti" class="jalur">
+    <h2>Aktiviti Mingguan Kokurikulum</h2>
+    <div class="grid aktiviti" id="gridAktiviti"></div>
+  </section>
+
+  <section id="kehadiran" class="jalur">
+    <div class="baris"><h2>Peratus Kehadiran Bulanan</h2><button type="button" class="btn kecil" id="segar" data-segar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.300-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.300 4L20 15M20 20v-5h-5"/></svg>Kemas kini data</button></div>
+    <p id="amaran" class="amaran" role="alert" hidden><span></span> <button type="button" id="cubaLagi">Cuba lagi</button></p>
+    <div id="tab" class="tab" role="group" aria-label="Kategori"></div>
+    <div class="analisis">
+      <div class="panel">
+        <div class="baris"><div><h3 id="skop"></h3><button type="button" class="teks" id="kembali" hidden>Kembali ke semua unit</button></div><strong id="skopNilai" class="besar"></strong></div>
+        <div id="cartaUtama" class="carta"></div>
+        <p id="petunjuk2" class="petunjuk" hidden>Purata semua unit</p>
+        <a id="bukaSheet" class="btn" target="_blank" rel="noopener" hidden>Isi kehadiran di Google Sheet</a>
+      </div>
+      <div class="panel"><h3>Setiap perjumpaan</h3><ol id="perjumpaan"></ol></div>
+    </div>
+    <div class="baris alat">
+      <div class="tajukJadual"><h3>Banding unit mengikut bulan (%)</h3><p>Klik tajuk lajur untuk susun, atau nama unit untuk lihat cartanya.</p></div>
+      <div class="kumpulan"><button type="button" class="btn kecil" id="csv">Muat turun CSV</button><button type="button" class="btn kecil" id="cetak">Cetak</button></div>
+    </div>
+    <div class="tatal"><table id="jadual"></table></div>
+    <p id="nota" class="nota"></p>
+  </section>
+
+  <section id="takwim" class="jalur">
+    <h2>Takwim Perjumpaan <span data-tahun></span></h2>
+    <div id="tapisTakwim" class="tab" role="group" aria-label="Tapis takwim mengikut kategori"></div>
+    <div id="garisMasa" class="panel mb-4 overflow-hidden"></div>
+    <div id="kalendar"></div>
+  </section>
+</main>
+
+<footer class="mt-8 border-t border-garis">
+  <div class="flex items-center gap-4 px-sisi py-6 text-sm text-ink2"><img src="img/logo.png" alt="" width="34" height="40"><p><b class="text-base font-semibold text-ink" data-sekolah></b><br>Dashboard Kokurikulum <span data-tahun></span></p></div>
+</footer>
+
+<dialog id="laci" aria-labelledby="laciTajuk">
+  <div class="laciAtas">
+    <div><button type="button" id="laciLepas" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button type="button" id="laciDepan" aria-label="Seterusnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div>
+    <button type="button" id="laciTutup" aria-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="laciKepala"><h2 id="laciTajuk"></h2><p id="laciSub"></p><strong id="laciNilai" class="besar"></strong><p id="laciKira"></p></div>
+  <div id="laciIsi"></div>
+</dialog>
+<div id="petua" role="tooltip" hidden><b></b><span></span></div>
+<div id="makluman" role="status"></div>
+<script src="js/config.js?v=19"></script>
+<script src="js/gerak.js?v=19"></script>
+<script src="js/app.js?v=19"></script>
+</body>
+</html>
