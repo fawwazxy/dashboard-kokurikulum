@@ -20,7 +20,7 @@ Jika `Code.gs` diubah kemudian, pilih **Deploy > Manage deployments > Edit > New
 
 Selepas bahagian 1 siap, klien boleh urus pautan sendiri tanpa sentuh kod:
 
-1. Buka dashboard dan klik **Urus pautan**, kemudian masukkan PIN guru.
+1. Buka dashboard dan klik **Manage Links**, kemudian masukkan PIN guru.
 2. Klik **Masukkan link** atau **Ubah** pada button yang dikehendaki.
 3. Tampal link Google Drive dan klik **Simpan**. Semua guru akan nampak link baharu apabila dashboard dibuka semula.
 

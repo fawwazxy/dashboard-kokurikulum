@@ -1,5 +1,5 @@
 'use strict';
-/* Button dashboard = senarai asal dalam config.js + perubahan yang dibuat di halaman "Urus pautan".
+/* Button dashboard = senarai asal dalam config.js + perubahan yang dibuat di halaman "Manage Links".
    Rekod dengan "asal" menggantikan button asal; rekod tanpa "asal" ialah button baharu. */
 const Pautan = (() => {
   const ASAS = CONFIG.butang.map(b => ({ ...b })), CACHE = 'koku-pautan', DEMO = 'koku-demo-PAUTAN';

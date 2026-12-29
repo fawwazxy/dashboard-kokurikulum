@@ -15,7 +15,7 @@ const CONFIG = {
 
   /* Simpanan OPR dan PAJSK: URL Web app daripada Apps Script (berakhir dengan /exec).
      Selagi kosong, pengurusan berjalan dalam MOD DEMO dan rekod hanya ada dalam pelayar itu.
-     Pautan yang diubah di "Urus pautan" juga disimpan di sini. Rujuk PANDUAN-PASANG.md. */
+     Pautan yang diubah di "Manage Links" juga disimpan di sini. Rujuk PANDUAN-PASANG.md. */
   api: '',
 
   /* Pemarkahan PAJSK. Semak dengan garis panduan KPM semasa sebelum digunakan. */
