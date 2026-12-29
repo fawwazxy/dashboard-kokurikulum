@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#101215">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/gaya.css?v=23">
+<link rel="stylesheet" href="css/gaya.css?v=24">
 <script>try{localStorage.getItem('koku-sisi')==='1'&&document.documentElement.classList.add('sempit');localStorage.getItem('koku-tema')==='cerah'&&(document.documentElement.dataset.tema='cerah')}catch{}</script>
 </head>
 <body class="urus">
@@ -21,7 +21,7 @@
     <p>Pengurusan</p>
     <a href="#opr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 17v-3M12 17v-5M15 17v-2"/></svg><span>OPR</span></a>
     <a href="#pajsk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.5 10 5 3h5l2 4 2-4h5l-3.5 7M12 12.5l.9 1.7 1.8.3-1.3 1.3.3 1.9-1.7-.9-1.7.9.3-1.9-1.3-1.3 1.8-.3Z"/></svg><span>PAJSK</span></a>
-    <a href="#perjumpaan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7v-7Z"/></svg><span>Perjumpaan</span></a>
+    <a href="#perjumpaan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7v-7Z"/></svg><span>Laporan mingguan</span></a>
     <a href="#pautan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4"/></svg><span>Manage Links</span></a>
   </nav>
   <div class="kakiSisi">
@@ -81,21 +81,46 @@
   </section>
 
   <section id="pJumpa" class="jalur" hidden>
-    <div class="pitaHal"><h1>Laporan perjumpaan</h1><button class="btn" form="borangJumpa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7v-7Z"/></svg>Cetak</button></div>
+    <div class="pitaHal"><h1>Laporan mingguan</h1><div><button type="button" class="btn kecil" id="jBaru">Laporan baru</button><button class="btn" form="borangJumpa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7v-7Z"/></svg>Cetak</button></div></div>
     <div class="dua">
-      <form id="borangJumpa" autocomplete="off">
-        <div class="medan"><label for="j_sesi">Sesi</label><select id="j_sesi" name="sesi"><option>Pagi</option><option>Petang</option></select></div>
-        <div class="medan"><label for="j_kat">Kategori</label><select id="j_kat" name="kat"></select></div>
-        <div class="medan"><label for="j_unit">Unit</label><select id="j_unit" name="unit"></select></div>
-        <div class="medan"><label for="j_bil">Perjumpaan kali ke</label><select id="j_bil" name="bil"></select></div>
-        <div class="medan"><label for="j_tarikh">Tarikh</label><input id="j_tarikh" name="tarikh" type="date" required></div>
-        <div class="medan"><label for="j_hari">Hari</label><input id="j_hari" name="hari" readonly tabindex="-1"></div>
-        <div class="medan lebar"><label for="j_aktiviti">Aktiviti</label><select id="j_aktiviti" name="aktiviti"></select></div>
-        <div class="medan lebar" id="j_lainKotak" hidden><label for="j_lain">Taip aktiviti</label><input id="j_lain" name="lain" maxlength="160"></div>
-        <div class="medan lebar"><label for="j_catatan">Catatan (tidak wajib)</label><textarea id="j_catatan" name="catatan" rows="5" maxlength="900" placeholder="Kosongkan jika mahu tulis tangan selepas cetak"></textarea></div>
-        <p class="nota lebar">Tarikh dan hari diisi sendiri ikut takwim. Tarikh boleh ditukar jika perjumpaan dianjakkan.</p>
+      <form id="borangJumpa" autocomplete="off" novalidate>
+        <fieldset><legend>Maklumat perjumpaan</legend>
+          <div class="medan"><label for="j_sesi">Sesi</label><select id="j_sesi" name="sesi" ><option>Pagi</option><option>Petang</option></select></div>
+          <div class="medan"><label for="j_kat">Kategori</label><select id="j_kat" name="kat" ></select></div>
+          <div class="medan"><label for="j_unit">Unit</label><select id="j_unit" name="unit" ></select></div>
+          <div class="medan"><label for="j_bil">Perjumpaan kali ke</label><select id="j_bil" name="bil" ></select></div>
+          <div class="medan"><label for="j_tarikh">Tarikh</label><input id="j_tarikh" name="tarikh" type="date"></div>
+          <div class="medan"><label for="j_hari">Hari</label><input id="j_hari" name="hari" readonly tabindex="-1"></div>
+          <div class="medan lebar"><label for="j_masa">Masa</label><input id="j_masa" name="masa" maxlength="40" placeholder="Contoh: 2:00 – 4:00 petang"></div>
+        </fieldset>
+        <fieldset><legend>Kehadiran</legend>
+          <div class="medan lebar"><label for="j_guru">Guru penasihat hadir (satu nama satu baris)</label><textarea id="j_guru" name="guru" rows="3" maxlength="300" placeholder=""></textarea></div>
+          <div class="medan"><label for="j_lelaki">Murid lelaki hadir</label><input id="j_lelaki" name="lelaki" type="number" min="0" max="999" inputmode="numeric"></div>
+          <div class="medan"><label for="j_perempuan">Murid perempuan hadir</label><input id="j_perempuan" name="perempuan" type="number" min="0" max="999" inputmode="numeric"></div>
+          <div class="medan"><label for="j_ahli">Bilangan ahli</label><input id="j_ahli" name="ahli" type="number" min="0" max="999" inputmode="numeric"></div>
+          <div class="medan"><label for="j_hadir">Jumlah hadir</label><input id="j_hadir" name="hadir" readonly tabindex="-1"></div>
+        </fieldset>
+        <fieldset><legend>Aktiviti</legend>
+          <div class="medan lebar"><label for="j_aktiviti">Tajuk aktiviti</label><select id="j_aktiviti" name="aktiviti" ></select></div>
+          <div class="medan lebar" id="j_lainKotak" hidden><label for="j_lain">Taip tajuk aktiviti</label><input id="j_lain" name="lain" maxlength="120"></div>
+          <div class="medan lebar"><label for="j_objektif">Objektif (satu objektif satu baris)</label><textarea id="j_objektif" name="objektif" rows="3" maxlength="600" placeholder="Pada akhir aktiviti, murid dapat…"></textarea></div>
+          <div class="medan lebar"><label for="j_langkah">Langkah aktiviti (satu langkah satu baris)</label><textarea id="j_langkah" name="langkah" rows="5" maxlength="1000" placeholder="Nombor ditambah sendiri"></textarea></div>
+        </fieldset>
+        <fieldset data-tanda="kbat"><legend>Elemen KBAT</legend></fieldset>
+        <fieldset data-tanda="sivik"><legend>Sisipan Sivik</legend></fieldset>
+        <fieldset data-tanda="pikebm"><legend>Sisipan PiKeBM</legend></fieldset>
+        <fieldset><legend>Refleksi, ulasan dan gambar</legend>
+          <div class="medan lebar"><label for="j_refleksi">Refleksi dan impak</label><textarea id="j_refleksi" name="refleksi" rows="3" maxlength="500" placeholder=""></textarea></div>
+          <div class="medan lebar"><label for="j_ulasan">Ulasan guru penasihat</label><textarea id="j_ulasan" name="ulasan" rows="4" maxlength="700" placeholder=""></textarea></div>
+          <div class="medan lebar"><label for="jFail">Gambar aktiviti (maksimum 4)</label><input id="jFail" type="file" accept="image/*" multiple><div id="jGambar"></div></div>
+        </fieldset>
+        <fieldset><legend>Tandatangan</legend>
+          <div class="medan"><label for="j_sedia">Disediakan oleh</label><input id="j_sedia" name="sedia" maxlength="80" placeholder="Nama guru penasihat"></div>
+          <div class="medan"><label for="j_semak">Disemak oleh</label><input id="j_semak" name="semak" maxlength="80" placeholder="Nama penolong kanan"></div>
+        </fieldset>
+        <p class="nota">Isi laporan disimpan sementara dalam pelayar ini sahaja. Gambar perlu dipilih semula jika halaman ditutup.</p>
       </form>
-      <div class="pratonton"><article id="j4" aria-label="Pratonton laporan perjumpaan"></article></div>
+      <div class="pratonton" id="jPapar"></div>
     </div>
   </section>
 
@@ -136,10 +161,10 @@
   </form>
 </dialog>
 <div id="makluman" role="status"></div>
-<script src="js/config.js?v=23"></script>
-<script src="js/pautan.js?v=23"></script>
-<script src="js/simpanan.js?v=23"></script>
-<script src="js/gerak.js?v=23"></script>
-<script src="js/pengurusan.js?v=23"></script>
+<script src="js/config.js?v=24"></script>
+<script src="js/pautan.js?v=24"></script>
+<script src="js/simpanan.js?v=24"></script>
+<script src="js/gerak.js?v=24"></script>
+<script src="js/pengurusan.js?v=24"></script>
 </body>
 </html>

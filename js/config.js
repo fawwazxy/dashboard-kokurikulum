@@ -27,12 +27,21 @@ const CONFIG = {
     gred: [[80, 'A', 'Cemerlang'], [60, 'B', 'Kepujian'], [40, 'C', 'Baik'], [20, 'D', 'Kurang memuaskan'], [0, 'E', 'Tidak memuaskan']],
   },
 
-  /* Pilihan dropdown "Aktiviti" di halaman Perjumpaan. Tambah atau buang ikut keperluan.
+  /* Pilihan dropdown "Tajuk aktiviti" di halaman Laporan mingguan. Tambah atau buang ikut keperluan.
      Aktiviti yang ada dalam takwim dan "Mesyuarat Agung" dimasukkan sendiri. */
   aktiviti: {
     UB: ['Kawad kaki', 'Ikatan dan simpulan', 'Memasang dan membuka khemah', 'Pertolongan cemas', 'Latihan kemahiran unit', 'Persediaan pertandingan', 'Ceramah atau taklimat'],
     KP: ['Kuiz', 'Bengkel', 'Ceramah atau taklimat', 'Perbincangan kumpulan', 'Projek kumpulan', 'Persediaan pertandingan', 'Lawatan'],
     SP: ['Latihan kemahiran asas', 'Latihan kecergasan', 'Taklimat peraturan permainan', 'Permainan kecil', 'Perlawanan persahabatan', 'Persediaan pertandingan'],
+  },
+
+  /* Laporan mingguan: masa biasa setiap sesi dan senarai elemen untuk ditanda. */
+  laporan: {
+    masa: { Pagi: '2:00 – 4:00 petang', Petang: '' },
+    kbat: ['Pemikiran Kreatif dan Inovatif', 'Penyelesaian Masalah dan Penaakulan', 'Keupayaan Belajar', 'Kemahiran Memimpin', 'Kemahiran Dwibahasa/Komunikasi', 'Etika dan Kerohanian', 'Identiti Nasional'],
+    sivik: ['Kasih Sayang', 'Kegembiraan', 'Tanggungjawab', 'Hormat-menghormati'],
+    pikebm: ['Akhbar Pembuka Minda', 'Akulah Jaguh', 'Bina Kata', 'Bisik-bisik Sayang', 'Burung Tiong', 'Cakna Mata', 'Kukunci', 'Langkah Demi Langkah',
+      'Chef Cilik', 'Cuit-cuit Fikir', 'Juruhebah Hari Ini', 'Fikir-fikirkan', 'Getaran Bahasa', 'Hai Haiku', 'Jika Maka', 'Jualan Langsung'],
   },
 
   /* pautan: ''          -> button dipaparkan sebagai "Menunggu pautan"
