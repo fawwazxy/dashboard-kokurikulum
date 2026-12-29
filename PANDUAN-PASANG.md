@@ -30,9 +30,9 @@ Selagi bahagian 1 belum dibuat, perubahan hanya kelihatan dalam pelayar yang men
 
 Cara lain tanpa Apps Script: muat naik `templat-pautan.xlsx` ke Google Drive, kongsi sebagai "Anyone with the link" (Viewer), dan salin ID helaian ke `sheetPautan` dalam `js/config.js`. Pilih satu cara sahaja.
 
-### Laporan mingguan
+### Laporan perjumpaan
 
-Halaman **Laporan mingguan** boleh terus digunakan tanpa bahagian 1 dan tanpa PIN, kerana ia hanya mencetak. Isi terakhir, nama guru dan bilangan ahli setiap unit diingat dalam pelayar itu sahaja. Tajuk aktiviti diubah di `aktiviti`, manakala masa setiap sesi serta senarai KBAT, Sivik dan PiKeBM diubah di `laporan` dalam `js/config.js`. Tarikh diambil daripada `takwim`.
+Halaman **Laporan perjumpaan** boleh terus digunakan tanpa bahagian 1 dan tanpa PIN, kerana ia hanya mencetak. Isi terakhir, nama guru dan bilangan ahli setiap unit diingat dalam pelayar itu sahaja. Tajuk aktiviti diubah di `aktiviti`, manakala masa setiap sesi serta senarai KBAT, Sivik dan PiKeBM diubah di `laporan` dalam `js/config.js`. Tarikh diambil daripada `takwim`.
 
 ## 3. Letak online
 
@@ -40,7 +40,7 @@ Muat naik semua fail dan folder ke mana-mana hosting laman statik, dengan `index
 
 ## 4. Tukar tahun baharu
 
-Dalam `js/config.js`, tukar `tahun`, `takwim`, ID helaian kehadiran dan `gid` setiap unit. Untuk OPR dan PAJSK, cipta Google Sheet baharu dan ulang bahagian 1 supaya rekod tahun lama kekal berasingan.
+Dalam `js/config.js`, tukar `tajuk` (nama dashboard), `tahun` (tahun data), `takwim`, ID helaian kehadiran dan `gid` setiap unit. Untuk OPR dan PAJSK, cipta Google Sheet baharu dan ulang bahagian 1 supaya rekod tahun lama kekal berasingan.
 
 ## 5. Tukar rupa (untuk pembangun)
 

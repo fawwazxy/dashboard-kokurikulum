@@ -4,6 +4,10 @@
    ============================================================ */
 const CONFIG = {
   sekolah: 'SK Sungai Ramal Dalam',
+  tajuk: 'Dashboard Kokurikulum SK Sungai Ramal Dalam 2027',
+
+  /* Tahun data: mesti sama dengan tahun dalam "takwim" dan helaian "kehadiran" di bawah.
+     Tukar kepada 2027 hanya selepas takwim dan helaian 2027 dimasukkan. */
   tahun: 2026,
 
   /* Google Sheet untuk urus pautan button tanpa sentuh kod.
@@ -27,7 +31,7 @@ const CONFIG = {
     gred: [[80, 'A', 'Cemerlang'], [60, 'B', 'Kepujian'], [40, 'C', 'Baik'], [20, 'D', 'Kurang memuaskan'], [0, 'E', 'Tidak memuaskan']],
   },
 
-  /* Pilihan dropdown "Tajuk aktiviti" di halaman Laporan mingguan. Tambah atau buang ikut keperluan.
+  /* Pilihan dropdown "Tajuk aktiviti" di halaman Laporan perjumpaan. Tambah atau buang ikut keperluan.
      Aktiviti yang ada dalam takwim dan "Mesyuarat Agung" dimasukkan sendiri. */
   aktiviti: {
     UB: ['Kawad kaki', 'Ikatan dan simpulan', 'Memasang dan membuka khemah', 'Pertolongan cemas', 'Latihan kemahiran unit', 'Persediaan pertandingan', 'Ceramah atau taklimat'],
@@ -35,7 +39,7 @@ const CONFIG = {
     SP: ['Latihan kemahiran asas', 'Latihan kecergasan', 'Taklimat peraturan permainan', 'Permainan kecil', 'Perlawanan persahabatan', 'Persediaan pertandingan'],
   },
 
-  /* Laporan mingguan: masa biasa setiap sesi dan senarai elemen untuk ditanda. */
+  /* Laporan perjumpaan: masa biasa setiap sesi dan senarai elemen untuk ditanda. */
   laporan: {
     masa: { Pagi: '2:00 – 4:00 petang', Petang: '' },
     kbat: ['Pemikiran Kreatif dan Inovatif', 'Penyelesaian Masalah dan Penaakulan', 'Keupayaan Belajar', 'Kemahiran Memimpin', 'Kemahiran Dwibahasa/Komunikasi', 'Etika dan Kerohanian', 'Identiti Nasional'],

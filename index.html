@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dashboard Kokurikulum</title>
+<title>Dashboard Kokurikulum SK Sungai Ramal Dalam 2027</title>
 <meta name="description" content="Pautan, takwim dan peratus kehadiran bulanan kokurikulum SK Sungai Ramal Dalam.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#101215">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/gaya.css?v=24">
+<link rel="stylesheet" href="css/gaya.css?v=25">
 <script>try{localStorage.getItem('koku-sisi')==='1'&&document.documentElement.classList.add('sempit');localStorage.getItem('koku-tema')==='cerah'&&(document.documentElement.dataset.tema='cerah')}catch{}</script>
 </head>
 <body>
@@ -28,7 +28,7 @@
     <p>Pengurusan</p>
     <a href="pengurusan.html#opr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 17v-3M12 17v-5M15 17v-2"/></svg><span>OPR</span></a>
     <a href="pengurusan.html#pajsk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.5 10 5 3h5l2 4 2-4h5l-3.5 7M12 12.5l.9 1.7 1.8.3-1.3 1.3.3 1.9-1.7-.9-1.7.9.3-1.9-1.3-1.3 1.8-.3Z"/></svg><span>PAJSK</span></a>
-    <a href="pengurusan.html#perjumpaan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7v-7Z"/></svg><span>Laporan mingguan</span></a>
+    <a href="pengurusan.html#perjumpaan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7v-7Z"/></svg><span>Laporan perjumpaan</span></a>
     <a href="pengurusan.html#pautan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4"/></svg><span>Manage Links</span></a>
   </nav>
   <div class="kakiSisi">
@@ -39,7 +39,7 @@
 
 <main>
   <div class="palangAtas kepalaHal">
-    <div><h1>Dashboard Kokurikulum <span data-tahun></span></h1><p id="seterusnya"></p></div>
+    <div class="tajukUtama"><img src="img/logo.png" alt="Logo SK Sungai Ramal Dalam" width="42" height="50"><div><h1 data-tajuk></h1><p id="seterusnya"></p></div></div>
     <p id="hariIni"></p>
     <div class="carian">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg>
@@ -54,7 +54,7 @@
       <button type="button" class="kadUtama" data-hero="SEMUA" aria-pressed="true">
         <i class="tolok" aria-hidden="true"><svg viewBox="0 0 120 108"><path class="trek" pathLength="100" d="M24.600 95.400A50 50 0 1 1 95.400 95.400"/><path class="isi" pathLength="100" d="M24.600 95.400A50 50 0 1 1 95.400 95.400"/></svg></i>
         <strong>–</strong>
-        <span class="nama">Purata kehadiran semua unit</span>
+        <span class="nama">Purata kehadiran semua unit <span data-tahun></span></span>
         <span class="fakta" id="fakta"></span>
       </button>
       <button type="button" data-hero="UB" aria-pressed="false" style="--k:var(--UB)"><span class="nama">Unit Beruniform</span><strong>–</strong><em></em><i class="denyut" aria-hidden="true"></i></button>
@@ -82,12 +82,12 @@
   </section>
 
   <section id="aktiviti" class="jalur">
-    <div class="baris"><h2>Aktiviti Mingguan Kokurikulum</h2><a class="btn kecil" href="pengurusan.html#perjumpaan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7v-7Z"/></svg>Laporan mingguan</a></div>
+    <div class="baris"><h2>Aktiviti Mingguan Kokurikulum</h2><a class="btn kecil" href="pengurusan.html#perjumpaan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7v-7Z"/></svg>Laporan perjumpaan</a></div>
     <div class="grid aktiviti" id="gridAktiviti"></div>
   </section>
 
   <section id="kehadiran" class="jalur">
-    <div class="baris"><h2>Peratus Kehadiran Bulanan</h2><button type="button" class="btn kecil" id="segar" data-segar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.300-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.300 4L20 15M20 20v-5h-5"/></svg>Kemas kini data</button></div>
+    <div class="baris"><h2>Peratus Kehadiran Bulanan <span data-tahun></span></h2><button type="button" class="btn kecil" id="segar" data-segar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.300-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.300 4L20 15M20 20v-5h-5"/></svg>Kemas kini data</button></div>
     <p id="amaran" class="amaran" role="alert" hidden><span></span> <button type="button" id="cubaLagi">Cuba lagi</button></p>
     <div id="tab" class="tab" role="group" aria-label="Kategori"></div>
     <div class="analisis">
@@ -116,7 +116,7 @@
 </main>
 
 <footer class="mt-8 border-t border-garis">
-  <div class="flex items-center gap-4 px-sisi py-6 text-sm text-ink2"><img src="img/logo.png" alt="" width="34" height="40"><p><b class="text-base font-semibold text-ink" data-sekolah></b><br>Dashboard Kokurikulum <span data-tahun></span></p></div>
+  <div class="flex items-center gap-4 px-sisi py-6 text-sm text-ink2"><img src="img/logo.png" alt="" width="34" height="40"><p><b class="text-base font-semibold text-ink" data-sekolah></b><br><span data-tajuk></span></p></div>
 </footer>
 
 <dialog id="laci" aria-labelledby="laciTajuk">
@@ -129,9 +129,9 @@
 </dialog>
 <div id="petua" role="tooltip" hidden><b></b><span></span></div>
 <div id="makluman" role="status"></div>
-<script src="js/config.js?v=24"></script>
-<script src="js/pautan.js?v=24"></script>
-<script src="js/gerak.js?v=24"></script>
-<script src="js/app.js?v=24"></script>
+<script src="js/config.js?v=25"></script>
+<script src="js/pautan.js?v=25"></script>
+<script src="js/gerak.js?v=25"></script>
+<script src="js/app.js?v=25"></script>
 </body>
 </html>

@@ -154,7 +154,7 @@
     const r = nilaiOpr(), peserta = [r.murid && `${r.murid} murid`, r.guru && `${r.guru} guru`].filter(Boolean).join(', ');
     const blok = (t, v) => v ? `<section><h3>${t}</h3><p>${esc(v)}</p></section>` : '';
     $('#a4').innerHTML = `<div class="dalam">
-      <header><img src="img/logo.png" alt=""><div><b>${esc(CONFIG.sekolah)}</b><span>One Page Report Kokurikulum ${CONFIG.tahun}</span></div></header>
+      <header><img src="img/logo.png" alt=""><div><b>${esc(CONFIG.sekolah)}</b><span>One Page Report Kokurikulum ${r.tarikh.slice(0, 4) || CONFIG.tahun}</span></div></header>
       <h2>${esc(r.tajuk || 'Tajuk program')}</h2>
       <dl>${[['Unit', [r.unit, r.kategori].filter(Boolean).join(', ')], ['Tarikh', tarikh(r.tarikh, true)], ['Masa', r.masa], ['Tempat', r.tempat], ['Kehadiran', peserta]].filter(x => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
       <div class="teksOpr">${blok('Objektif', r.objektif)}${blok('Aktiviti dijalankan', r.aktiviti)}${blok('Impak', r.impak)}${blok('Penambahbaikan', r.penambahbaikan)}</div>
@@ -357,7 +357,7 @@
     const b = (l, isi, c = '') => `<div class="brs ${c}"><h3>${l}</h3><div>${isi}</div></div>`;
     const tt = (l, nama, jawatan) => `<div><b>${l}</b><i></i><p>${nama ? `(${esc(nama)})` : '(<u></u>)'}</p><p>${jawatan}</p><p>${esc(CONFIG.sekolah)}</p></div>`;
     $('#jPapar').innerHTML = `<article class="mukaJ" aria-label="Muka 1"><div class="isiJ">
-      <header><img src="img/logo.png" alt="Lencana sekolah"><h1>${esc(sekolah)}</h1><h2>Pelaporan Mingguan Aktiviti Kokurikulum ${CONFIG.tahun}</h2><p>${esc(minggu)}, ${esc(kat)}</p></header>
+      <header><img src="img/logo.png" alt="Lencana sekolah"><h1>${esc(sekolah)}</h1><h2>Pelaporan Mingguan Aktiviti Kokurikulum ${iso.slice(0, 4) || CONFIG.tahun}</h2><p>${esc(minggu)}, ${esc(kat)}</p></header>
       <div class="jad">${b('Unit', `<strong>${esc(unit)}</strong>`)}${b('Guru penasihat hadir', senarai('guru'), 'g3')}
         <div class="brs empat"><h3>Perjumpaan</h3><dl>${[['Sesi', v('sesi')], ['Tarikh', tarikh(iso)], ['Hari', v('hari')], ['Masa', v('masa')]].map(([a, c]) => `<div><dt>${a}</dt><dd>${esc(c)}</dd></div>`).join('')}</dl></div>
         <div class="brs empat"><h3>Kehadiran</h3><dl>${[['Bilangan ahli', v('ahli')], ['Hadir', v('hadir')], ['Lelaki', v('lelaki')], ['Perempuan', v('perempuan')]].map(([a, c]) => `<div><dt>${a}</dt><dd>${esc(c)}</dd></div>`).join('')}</dl></div>

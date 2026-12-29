@@ -651,6 +651,7 @@
 
   const kiniD = new Date(); $('#hariIni').textContent = `${HARI[kiniD.getDay()]}, ${kiniD.getDate()} ${BULAN_PENUH[kiniD.getMonth()]} ${kiniD.getFullYear()}`;
   $$('[data-sekolah]').forEach(e => { e.textContent = CONFIG.sekolah; });
+  $$('[data-tajuk]').forEach(e => { e.textContent = CONFIG.tajuk; });
   $$('[data-tahun]').forEach(e => { e.textContent = CONFIG.tahun; });
   gunaPautan(Pautan.cache()); lukisButang(); lukisSemua(); muatPautan(); muat();
 
