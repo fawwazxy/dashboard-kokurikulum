@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#101215">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/gaya.css?v=21">
+<link rel="stylesheet" href="css/gaya.css?v=23">
 <script>try{localStorage.getItem('koku-sisi')==='1'&&document.documentElement.classList.add('sempit');localStorage.getItem('koku-tema')==='cerah'&&(document.documentElement.dataset.tema='cerah')}catch{}</script>
 </head>
 <body class="urus">
@@ -21,6 +21,7 @@
     <p>Pengurusan</p>
     <a href="#opr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 17v-3M12 17v-5M15 17v-2"/></svg><span>OPR</span></a>
     <a href="#pajsk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.5 10 5 3h5l2 4 2-4h5l-3.5 7M12 12.5l.9 1.7 1.8.3-1.3 1.3.3 1.9-1.7-.9-1.7.9.3-1.9-1.3-1.3 1.8-.3Z"/></svg><span>PAJSK</span></a>
+    <a href="#perjumpaan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7v-7Z"/></svg><span>Perjumpaan</span></a>
     <a href="#pautan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4"/></svg><span>Manage Links</span></a>
   </nav>
   <div class="kakiSisi">
@@ -79,6 +80,25 @@
     <p class="nota">Skor setiap bidang daripada 110: kehadiran 40, jawatan 10, peringkat 20, komitmen 10, khidmat sumbangan 10, pencapaian 20. Jumlah ialah purata dua bidang terbaik campur bonus ekstrakurikulum. Sahkan dengan garis panduan KPM semasa sebelum markah rasmi dimasukkan ke sistem KPM.</p>
   </section>
 
+  <section id="pJumpa" class="jalur" hidden>
+    <div class="pitaHal"><h1>Laporan perjumpaan</h1><button class="btn" form="borangJumpa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7v-7Z"/></svg>Cetak</button></div>
+    <div class="dua">
+      <form id="borangJumpa" autocomplete="off">
+        <div class="medan"><label for="j_sesi">Sesi</label><select id="j_sesi" name="sesi"><option>Pagi</option><option>Petang</option></select></div>
+        <div class="medan"><label for="j_kat">Kategori</label><select id="j_kat" name="kat"></select></div>
+        <div class="medan"><label for="j_unit">Unit</label><select id="j_unit" name="unit"></select></div>
+        <div class="medan"><label for="j_bil">Perjumpaan kali ke</label><select id="j_bil" name="bil"></select></div>
+        <div class="medan"><label for="j_tarikh">Tarikh</label><input id="j_tarikh" name="tarikh" type="date" required></div>
+        <div class="medan"><label for="j_hari">Hari</label><input id="j_hari" name="hari" readonly tabindex="-1"></div>
+        <div class="medan lebar"><label for="j_aktiviti">Aktiviti</label><select id="j_aktiviti" name="aktiviti"></select></div>
+        <div class="medan lebar" id="j_lainKotak" hidden><label for="j_lain">Taip aktiviti</label><input id="j_lain" name="lain" maxlength="160"></div>
+        <div class="medan lebar"><label for="j_catatan">Catatan (tidak wajib)</label><textarea id="j_catatan" name="catatan" rows="5" maxlength="900" placeholder="Kosongkan jika mahu tulis tangan selepas cetak"></textarea></div>
+        <p class="nota lebar">Tarikh dan hari diisi sendiri ikut takwim. Tarikh boleh ditukar jika perjumpaan dianjakkan.</p>
+      </form>
+      <div class="pratonton"><article id="j4" aria-label="Pratonton laporan perjumpaan"></article></div>
+    </div>
+  </section>
+
   <section id="pPautan" class="jalur" hidden>
     <div class="pitaHal"><h1>Manage Links</h1><button type="button" class="btn" id="pautanBaru">Tambah button</button></div>
     <p class="nota atasSenarai">Klik "Ubah" pada mana-mana button, tampal link Google Drive dan simpan. Button kehadiran tiada di sini kerana peratusnya dikira sendiri daripada Google Sheet.</p>
@@ -116,10 +136,10 @@
   </form>
 </dialog>
 <div id="makluman" role="status"></div>
-<script src="js/config.js?v=21"></script>
-<script src="js/pautan.js?v=21"></script>
-<script src="js/simpanan.js?v=21"></script>
-<script src="js/gerak.js?v=21"></script>
-<script src="js/pengurusan.js?v=21"></script>
+<script src="js/config.js?v=23"></script>
+<script src="js/pautan.js?v=23"></script>
+<script src="js/simpanan.js?v=23"></script>
+<script src="js/gerak.js?v=23"></script>
+<script src="js/pengurusan.js?v=23"></script>
 </body>
 </html>

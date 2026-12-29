@@ -27,6 +27,14 @@ const CONFIG = {
     gred: [[80, 'A', 'Cemerlang'], [60, 'B', 'Kepujian'], [40, 'C', 'Baik'], [20, 'D', 'Kurang memuaskan'], [0, 'E', 'Tidak memuaskan']],
   },
 
+  /* Pilihan dropdown "Aktiviti" di halaman Perjumpaan. Tambah atau buang ikut keperluan.
+     Aktiviti yang ada dalam takwim dan "Mesyuarat Agung" dimasukkan sendiri. */
+  aktiviti: {
+    UB: ['Kawad kaki', 'Ikatan dan simpulan', 'Memasang dan membuka khemah', 'Pertolongan cemas', 'Latihan kemahiran unit', 'Persediaan pertandingan', 'Ceramah atau taklimat'],
+    KP: ['Kuiz', 'Bengkel', 'Ceramah atau taklimat', 'Perbincangan kumpulan', 'Projek kumpulan', 'Persediaan pertandingan', 'Lawatan'],
+    SP: ['Latihan kemahiran asas', 'Latihan kecergasan', 'Taklimat peraturan permainan', 'Permainan kecil', 'Perlawanan persahabatan', 'Persediaan pertandingan'],
+  },
+
   /* pautan: ''          -> button dipaparkan sebagai "Menunggu pautan"
      pautan: '#takwim'   -> pergi ke bahagian dalam dashboard
      kehadiran: 'UB'     -> buka analisis peratus kehadiran */

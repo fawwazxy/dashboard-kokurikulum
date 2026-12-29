@@ -43,7 +43,7 @@
   /* ---------- Keadaan ---------- */
   const data = { OPR: [], PAJSK: [], PAUTAN: [] };
   let paparan = '', kini = null, gambar = [], ubah = false, had = 100;
-  const PAPARAN = ['masuk', 'pOpr', 'pBorangOpr', 'pPajsk', 'pBorangPajsk', 'pPautan'];
+  const PAPARAN = ['masuk', 'pOpr', 'pBorangOpr', 'pPajsk', 'pBorangPajsk', 'pPautan', 'pJumpa'];
   function tunjuk(id) {
     paparan = id;
     PAPARAN.forEach(p => { $('#' + p).hidden = p !== id; });
@@ -60,8 +60,9 @@
     if (!boleh()) { history.replaceState(null, '', hashLama); return; }
     ubah = false; hashLama = location.hash;
     if (dlgP.open) dlgP.close();
-    const [j, id] = { '#pajsk': ['PAJSK', 'pPajsk'], '#pautan': ['PAUTAN', 'pPautan'] }[location.hash] || ['OPR', 'pOpr'];
+    const [j, id] = { '#pajsk': ['PAJSK', 'pPajsk'], '#pautan': ['PAUTAN', 'pPautan'], '#perjumpaan': ['PERJUMPAAN', 'pJumpa'] }[location.hash] || ['OPR', 'pOpr'];
     $$('.menu a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + j.toLowerCase()));
+    if (j === 'PERJUMPAAN') { $('#keluar').hidden = true; tunjuk(id); return lukisJumpa(); } /* tiada simpanan, jadi tiada PIN */
     if (!Simpanan.sedia) return tunjukMasuk();
     $('#keluar').hidden = Simpanan.demo;
     tunjuk(id);
@@ -320,6 +321,54 @@
     });
   });
 
+  /* ============ Laporan perjumpaan ============ */
+  const fj = $('#borangJumpa'), LAIN = '__lain', K_JUMPA = 'koku-jumpa';
+  const pilihan = (v, t, p) => `<option value="${esc(v)}"${String(v) === String(p) ? ' selected' : ''}>${esc(t)}</option>`;
+  const jadualKat = k => CONFIG.takwim.filter(x => k in x[1]).map(([iso, b, nota]) => ({ iso, bil: b[k], nota: b[k] === 0 ? 'Mesyuarat Agung' : nota || '' })).sort((a, b) => a.bil - b.bil);
+  const jumpaKini = () => jadualKat(fj.kat.value).find(x => String(x.bil) === fj.bil.value);
+  function isiKat(unit) {
+    const k = fj.kat.value, j = jadualKat(k), lepas = j.filter(x => x.iso <= hariIni()).pop() || j[0];
+    fj.unit.innerHTML = pilihan('', 'Semua unit', unit) + KAT.find(x => x.k === k).unit.map(u => pilihan(u, u, unit)).join('');
+    fj.bil.innerHTML = j.map(x => pilihan(x.bil, `${x.bil || 'Mesyuarat Agung'} (${tarikh(x.iso).replace(/ \d{4}$/, '')})`, lepas?.bil)).join('');
+    isiBil();
+  }
+  function isiBil() {
+    const x = jumpaKini(), s = [...new Set([x?.nota, 'Mesyuarat Agung', ...(CONFIG.aktiviti?.[fj.kat.value] || [])].filter(Boolean))];
+    fj.tarikh.value = x?.iso || '';
+    fj.aktiviti.innerHTML = pilihan('', 'Pilih aktiviti', x?.nota) + s.map(a => pilihan(a, a, x?.nota)).join('') + pilihan(LAIN, 'Lain-lain (taip sendiri)');
+  }
+  function lukisJumpa() {
+    const iso = fj.tarikh.value, hari = iso ? HARI[new Date(+iso.slice(0, 4), iso.slice(5, 7) - 1, +iso.slice(8)).getDay()] : '';
+    fj.hari.value = hari; $('#j_lainKotak').hidden = fj.aktiviti.value !== LAIN;
+    const akt = fj.aktiviti.value === LAIN ? fj.lain.value.trim() : fj.aktiviti.value, kat = KAT.find(x => x.k === fj.kat.value).nama, bil = fj.bil.value;
+    $('#j4').innerHTML = `<div class="dalam">
+      <header><img src="img/logo.png" alt=""><div><b>${esc(CONFIG.sekolah)}</b><span>Laporan Perjumpaan Kokurikulum ${CONFIG.tahun}</span></div></header>
+      <div class="tajukJumpa"><h2>${esc(fj.unit.value || kat)}</h2><p>${esc(fj.unit.value ? kat : 'Semua unit')}</p></div>
+      <dl class="fakta">${[['Sesi', fj.sesi.value], ['Perjumpaan', bil === '0' ? 'Mesyuarat Agung' : `Kali ke-${bil}`], ['Tarikh', tarikh(iso) || '–'], ['Hari', hari || '–']].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+      <section class="aktivitiJumpa"><h3>Aktiviti</h3><p>${akt ? esc(akt) : '&nbsp;'}</p></section>
+      <section class="catatanJumpa"><h3>Catatan</h3><p>${esc(fj.catatan.value.trim())}</p></section>
+      <footer>${[['Disediakan oleh', 'Guru Penasihat'], ['Disahkan oleh', 'Penolong Kanan Kokurikulum']].map(([a, b]) => `<div><span>${a}</span><b></b><small>Nama:</small><small>${b}</small></div>`).join('')}</footer></div>`;
+  }
+  {
+    let s = {}; try { s = JSON.parse(localStorage.getItem(K_JUMPA)) || {}; } catch { /* tiada */ }
+    fj.kat.innerHTML = KAT.map(x => pilihan(x.k, x.nama, s.kat)).join('');
+    if (s.sesi === 'Petang') fj.sesi.value = 'Petang';
+    isiKat(s.unit);
+  }
+  fj.addEventListener('input', e => {
+    const n = e.target.name;
+    if (n === 'kat') isiKat(''); else if (n === 'bil') isiBil();
+    if (n === 'aktiviti' && fj.aktiviti.value === LAIN) { lukisJumpa(); fj.lain.focus(); }
+    try { localStorage.setItem(K_JUMPA, JSON.stringify({ sesi: fj.sesi.value, kat: fj.kat.value, unit: fj.unit.value })); } catch { /* tiada */ }
+    lukisJumpa();
+  });
+  fj.addEventListener('submit', e => {
+    e.preventDefault(); lukisJumpa();
+    if (!fj.aktiviti.value || (fj.aktiviti.value === LAIN && !fj.lain.value.trim())) { maklum('Pilih atau taip aktiviti dahulu.'); (fj.aktiviti.value ? fj.lain : fj.aktiviti).focus(); return; }
+    const c = $('.catatanJumpa p'); if (c.scrollHeight > c.clientHeight + 4) { maklum('Catatan terlalu panjang untuk satu muka. Pendekkan sedikit.'); fj.catatan.focus(); return; }
+    document.title = `Perjumpaan ${fj.bil.value === '0' ? 'Mesyuarat Agung' : fj.bil.value} ${fj.unit.value || KAT.find(x => x.k === fj.kat.value).nama}`; print();
+  });
+
   /* ============ Pautan ============ */
   const dlgP = $('#ubahPautan'), fu = $('#borangPautan');
   let butangKini = null;
@@ -392,7 +441,7 @@
   });
 
   $$('[data-sekolah]').forEach(e => { e.textContent = CONFIG.sekolah; });
-  if (!/^#(opr|pajsk|pautan)$/.test(location.hash)) history.replaceState(null, '', '#opr');
+  if (!/^#(opr|pajsk|pautan|perjumpaan)$/.test(location.hash)) history.replaceState(null, '', '#opr');
   $('#sambungan').textContent = Simpanan.demo ? 'Mod demo' : 'Google Sheet';
   $('#sambunganKet').textContent = Simpanan.demo ? 'Belum bersambung' : 'Bersambung';
   $('#titikHidup').classList.toggle('mati', Simpanan.demo);
