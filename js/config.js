@@ -20,7 +20,7 @@ const CONFIG = {
   /* Simpanan OPR dan PAJSK: URL Web app daripada Apps Script (berakhir dengan /exec).
      Selagi kosong, pengurusan berjalan dalam MOD DEMO dan rekod hanya ada dalam pelayar itu.
      Pautan yang diubah di "Manage Links" juga disimpan di sini. Rujuk PANDUAN-PASANG.md. */
-  api: '',
+  api: 'https://script.google.com/macros/s/AKfycbxauYGUQkxVj-CqHkIo0MQZqBfduMcdlKzGNBl6Q7TqxbNFYh-FRN8xQrerfQ6A_bKF/exec',
 
   /* Pemarkahan PAJSK. Semak dengan garis panduan KPM semasa sebelum digunakan. */
   pajsk: {
