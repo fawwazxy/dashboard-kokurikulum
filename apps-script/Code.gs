@@ -1,5 +1,5 @@
 /* ============================================================
-   SIMPANAN OPR DAN PAJSK
+   SIMPANAN OPR, PAJSK DAN PAUTAN BUTTON
    Tampal dalam Google Sheet: Extensions > Apps Script.
    1. Project Settings > Script properties: tambah PIN (sekurang-kurangnya 6 aksara).
    2. Jalankan fungsi "sediakan" sekali.
@@ -8,8 +8,9 @@
 const LAJUR = {
   OPR: ['tajuk', 'kategori', 'unit', 'tarikh', 'masa', 'tempat', 'murid', 'guru', 'objektif', 'aktiviti', 'impak', 'penambahbaikan', 'disediakan', 'jawatan', 'gambar'],
   PAJSK: ['nama', 'kelas'].concat(...['ub', 'kp', 'sp'].map(b => ['unit', 'peranan', 'hadir', 'perjumpaan', 'jawatan', 'peringkat', 'komitmen', 'khidmat', 'pencapaian'].map(k => b + '_' + k)), ['ek', 'ek_catatan', 'jumlah', 'gred']),
+  PAUTAN: ['bahagian', 'tajuk', 'pautan', 'asal', 'sembunyi'],
 };
-const WAJIB = { OPR: ['tajuk', 'tarikh'], PAJSK: ['nama', 'kelas'] };
+const WAJIB = { OPR: ['tajuk', 'tarikh'], PAJSK: ['nama', 'kelas'], PAUTAN: ['bahagian', 'tajuk'] };
 const SISTEM = ['id', 'versi', 'dikemas', 'dipadam'];
 const MAX_GAMBAR = 4, MAX_SAIZ = 3000000, MAX_BANYAK = 200;
 
@@ -26,7 +27,11 @@ function sediakan() {
   if (!p.getProperty('FOLDER')) p.setProperty('FOLDER', DriveApp.createFolder('Gambar OPR Kokurikulum').getId());
 }
 
-function doGet() { return balas({ ok: true, mesej: 'Simpanan kokurikulum aktif' }); }
+/* Terbuka kepada umum: hanya senarai pautan button, yang memang dipaparkan di dashboard. OPR dan PAJSK perlu PIN. */
+function doGet() {
+  try { return balas({ ok: true, pautan: baca('PAUTAN').filter(r => !r.dipadam).map(bersih) }); }
+  catch (x) { console.error(x); return balas({ ralat: 'Senarai pautan belum disediakan.' }); }
+}
 
 function doPost(e) {
   try { return balas(proses(JSON.parse(e.postData.contents))); }
@@ -110,6 +115,10 @@ function sediaRekod(jenis, masukan) {
 function simpan(jenis, masukan) {
   if (!masukan) tolak('Tiada rekod diterima.');
   const r = sediaRekod(jenis, masukan), lama = masukan.id ? cari(jenis, masukan.id, masukan.versi) : null;
+  if (jenis === 'PAUTAN') {
+    if (r.pautan && !/^https?:\/\/[^\s]+$/i.test(r.pautan) && !/^([\w-]+\.html)?(#[\w-]+)?$/.test(r.pautan)) tolak('Link tidak sah.');
+    if (!lama && r.asal && baca('PAUTAN').some(x => !x.dipadam && x.asal === r.asal)) tolak('Button ini telah diubah oleh pengguna lain. Muat semula halaman dahulu.');
+  }
   r.id = lama ? lama.id : Utilities.getUuid();
   r.versi = lama ? String(Number(lama.versi) + 1) : '1';
   r.dikemas = new Date().toISOString();

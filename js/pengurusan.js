@@ -41,9 +41,9 @@
   }
 
   /* ---------- Keadaan ---------- */
-  const data = { OPR: [], PAJSK: [] };
+  const data = { OPR: [], PAJSK: [], PAUTAN: [] };
   let paparan = '', kini = null, gambar = [], ubah = false, had = 100;
-  const PAPARAN = ['masuk', 'pOpr', 'pBorangOpr', 'pPajsk', 'pBorangPajsk'];
+  const PAPARAN = ['masuk', 'pOpr', 'pBorangOpr', 'pPajsk', 'pBorangPajsk', 'pPautan'];
   function tunjuk(id) {
     paparan = id;
     PAPARAN.forEach(p => { $('#' + p).hidden = p !== id; });
@@ -59,18 +59,18 @@
   async function laluan() {
     if (!boleh()) { history.replaceState(null, '', hashLama); return; }
     ubah = false; hashLama = location.hash;
-    const pajsk = location.hash === '#pajsk';
-    $$('.menu a').forEach(a => a.toggleAttribute('aria-current', a.hash === (pajsk ? '#pajsk' : '#opr')));
+    if (dlgP.open) dlgP.close();
+    const [j, id] = { '#pajsk': ['PAJSK', 'pPajsk'], '#pautan': ['PAUTAN', 'pPautan'] }[location.hash] || ['OPR', 'pOpr'];
+    $$('.menu a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + j.toLowerCase()));
     if (!Simpanan.sedia) return tunjukMasuk();
     $('#keluar').hidden = Simpanan.demo;
-    const j = pajsk ? 'PAJSK' : 'OPR';
-    tunjuk(pajsk ? 'pPajsk' : 'pOpr');
+    tunjuk(id);
     lukis(j, !data[j].length);
-    try { data[j] = await Simpanan.senarai(j); lukis(j); }
+    try { data[j] = await Simpanan.senarai(j); if (j === 'PAUTAN') Pautan.ingat(data[j]); lukis(j); }
     catch (x) { maklum(x.message); if (x.kod === 'SESI') tunjukMasuk(); else lukis(j); }
   }
   addEventListener('hashchange', laluan);
-  const lukis = (j, muat) => j === 'OPR' ? lukisOpr(muat) : lukisPajsk(muat);
+  const lukis = (j, muat) => ({ OPR: lukisOpr, PAJSK: lukisPajsk, PAUTAN: lukisPautan })[j](muat);
   function masukRekod(j, r) { const i = data[j].findIndex(x => x.id === r.id); if (i < 0) data[j].push(r); else data[j][i] = r; }
 
   $('#borangMasuk').addEventListener('submit', async e => {
@@ -78,7 +78,7 @@
     const btn = $('button', e.target), r = $('.ralat', e.target); r.textContent = ''; btn.disabled = true;
     try { await Simpanan.masuk($('#pin').value); laluan(); } catch (x) { r.textContent = x.message; } finally { btn.disabled = false; }
   });
-  $('#keluar').addEventListener('click', () => { if (!boleh()) return; ubah = false; Simpanan.keluar(); data.OPR = []; data.PAJSK = []; tunjukMasuk(); });
+  $('#keluar').addEventListener('click', () => { if (!boleh()) return; ubah = false; Simpanan.keluar(); data.OPR = []; data.PAJSK = []; data.PAUTAN = []; tunjukMasuk(); });
   $$('[data-kembali]').forEach(b => b.addEventListener('click', () => { if (!boleh()) return; ubah = false; const o = paparan === 'pBorangOpr'; tunjuk(o ? 'pOpr' : 'pPajsk'); lukis(o ? 'OPR' : 'PAJSK'); }));
 
   /* ============ OPR ============ */
@@ -181,7 +181,7 @@
   });
   $('#oprPadam').addEventListener('click', () => padam('OPR', $('#oprPadam'), kini?.tajuk));
   $('#oprCetak').addEventListener('click', () => { document.title = `OPR ${fo.tajuk.value || ''}`.trim(); print(); });
-  addEventListener('afterprint', () => { document.title = 'Pengurusan OPR dan PAJSK'; });
+  addEventListener('afterprint', () => { document.title = 'Pengurusan kokurikulum'; });
 
   async function padam(j, btn, nama) {
     if (!kini || !confirm(`Padam rekod "${nama}"?`)) return;
@@ -320,6 +320,61 @@
     });
   });
 
+  /* ============ Pautan ============ */
+  const dlgP = $('#ubahPautan'), fu = $('#borangPautan');
+  let butangKini = null;
+  const dalaman = u => !!u && !/^https?:/i.test(u);
+  const senaraiButang = () => Pautan.gabung(data.PAUTAN).filter(b => !b.kehadiran);
+  function lukisPautan(muat) {
+    const s = senaraiButang();
+    $('#pautanSenarai').innerHTML = muat && !Simpanan.demo ? '<p class="kosong">Sedang membuka pautan…</p>' : [['Utama', 'Pautan Utama'], ['Aktiviti', 'Aktiviti Mingguan']].map(([k, n]) => `<h2>${n}</h2><ul>${s.map((b, i) => ({ b, i })).filter(x => x.b.bahagian === k).map(({ b, i }) =>
+      `<li><span><strong>${esc(b.tajuk)}</strong><small class="${b.pautan ? '' : 'belum'}">${b.sembunyi ? 'Disembunyikan. ' : ''}${!b.pautan ? 'Belum ada link' : dalaman(b.pautan) ? 'Buka bahagian dalam dashboard ini' : esc(b.pautan.replace(/^https?:\/\/(www\.)?/i, ''))}</small></span><button type="button" class="btn kecil" data-pautan="${i}" aria-label="Ubah ${esc(b.tajuk)}">${b.pautan ? 'Ubah' : 'Masukkan link'}</button></li>`).join('')}</ul>`).join('');
+  }
+  function bukaPautan(b) {
+    butangKini = b; fu.reset(); $('.ralat', fu).textContent = '';
+    $('#ubahPautanTajuk').textContent = b ? 'Ubah button' : 'Tambah button';
+    fu.tajuk.value = b?.tajuk || ''; fu.bahagian.value = b?.bahagian || 'Utama'; fu.papar.checked = !b?.sembunyi;
+    fu.pautan.value = b?.pautan || '';
+    $('#pautanPadam').hidden = !b || !!b.asal;
+    dlgP.showModal(); (b ? fu.pautan : fu.tajuk).focus(); if (b) fu.pautan.select();
+  }
+  /* Link tanpa https:// dilengkapkan sendiri. Pulangkan null jika bukan link. */
+  function kemasLink(v) {
+    v = v.trim(); if (!v || v === butangKini?.pautan) return v;
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(v) && /^[\w-]+(\.[\w-]+)+(\/|$)/.test(v)) v = 'https://' + v;
+    try { return /^https?:\/\//i.test(v) && Pautan.selamat(v) && new URL(v).hostname.includes('.') ? v : null; } catch { return null; }
+  }
+  $('#pautanSenarai').addEventListener('click', e => { const b = e.target.closest('[data-pautan]'); if (b) bukaPautan(senaraiButang()[+b.dataset.pautan]); });
+  $('#pautanBaru').addEventListener('click', () => bukaPautan(null));
+  $('#pautanBatal').addEventListener('click', () => dlgP.close());
+  $('#pautanCuba').addEventListener('click', () => {
+    const u = kemasLink(fu.pautan.value), r = $('.ralat', fu); r.textContent = '';
+    if (!u) { r.textContent = u === null ? 'Link tidak sah. Salin semula link daripada Google Drive.' : 'Tampal link dahulu.'; return; }
+    window.open(dalaman(u) && u[0] === '#' ? 'index.html' + u : u, '_blank', 'noopener');
+  });
+  fu.addEventListener('submit', async e => {
+    e.preventDefault();
+    const b = butangKini, ralat = $('.ralat', fu), tajuk = fu.tajuk.value.trim(), pautan = kemasLink(fu.pautan.value); ralat.textContent = '';
+    const gagal = (el, t) => { ralat.textContent = t; el.focus(); };
+    if (!tajuk) return gagal(fu.tajuk, 'Isi nama button.');
+    if (pautan === null) return gagal(fu.pautan, 'Link tidak sah. Salin semula link daripada Google Drive.');
+    if (!b && !pautan) return gagal(fu.pautan, 'Tampal link untuk button baharu ini.');
+    if (Pautan.gabung(data.PAUTAN).some(x => x.tajuk.toLowerCase() === tajuk.toLowerCase() && !(b && x.asal === b.asal && x.rekod?.id === b.rekod?.id))) return gagal(fu.tajuk, 'Nama button ini sudah digunakan.');
+    const btn = $('#pautanSimpan'); btn.disabled = true; btn.textContent = 'Menyimpan…';
+    try {
+      const r = await Simpanan.simpan('PAUTAN', { bahagian: fu.bahagian.value, tajuk, pautan, asal: b?.asal || '', sembunyi: fu.papar.checked ? '' : 'ya', id: b?.rekod?.id, versi: b?.rekod?.versi });
+      masukRekod('PAUTAN', r); Pautan.ingat(data.PAUTAN); dlgP.close(); lukisPautan();
+      maklum(Simpanan.demo ? 'Disimpan dalam pelayar ini sahaja (mod demo).' : 'Disimpan. Semua guru akan nampak perubahan ini.');
+    } catch (x) { if (x.kod === 'SESI') { dlgP.close(); maklum(x.message); tunjukMasuk(); } else ralat.textContent = x.message; }
+    finally { btn.disabled = false; btn.textContent = 'Simpan'; }
+  });
+  $('#pautanPadam').addEventListener('click', async () => {
+    const b = butangKini; if (!b?.rekod || !confirm(`Padam button "${b.tajuk}"?`)) return;
+    await sibuk($('#pautanPadam'), 'Memadam…', async () => {
+      await Simpanan.padam('PAUTAN', b.rekod); data.PAUTAN = data.PAUTAN.filter(r => r.id !== b.rekod.id); Pautan.ingat(data.PAUTAN); dlgP.close(); lukisPautan(); maklum('Button dipadam.');
+    });
+  });
+
   /* ---------- Demo ---------- */
   $('#demo').hidden = !Simpanan.demo;
   $('#contoh').addEventListener('click', async e => {
@@ -337,7 +392,7 @@
   });
 
   $$('[data-sekolah]').forEach(e => { e.textContent = CONFIG.sekolah; });
-  if (!/^#(opr|pajsk)$/.test(location.hash)) history.replaceState(null, '', '#opr');
+  if (!/^#(opr|pajsk|pautan)$/.test(location.hash)) history.replaceState(null, '', '#opr');
   $('#sambungan').textContent = Simpanan.demo ? 'Mod demo' : 'Google Sheet';
   $('#sambunganKet').textContent = Simpanan.demo ? 'Belum bersambung' : 'Bersambung';
   $('#titikHidup').classList.toggle('mati', Simpanan.demo);

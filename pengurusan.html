@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pengurusan OPR dan PAJSK</title>
+<title>Pengurusan kokurikulum</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#101215">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/gaya.css?v=19">
+<link rel="stylesheet" href="css/gaya.css?v=20">
 <script>try{localStorage.getItem('koku-sisi')==='1'&&document.documentElement.classList.add('sempit');localStorage.getItem('koku-tema')==='cerah'&&(document.documentElement.dataset.tema='cerah')}catch{}</script>
 </head>
 <body class="urus">
@@ -21,6 +21,7 @@
     <p>Pengurusan</p>
     <a href="#opr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 17v-3M12 17v-5M15 17v-2"/></svg><span>OPR</span></a>
     <a href="#pajsk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.5 10 5 3h5l2 4 2-4h5l-3.5 7M12 12.5l.9 1.7 1.8.3-1.3 1.3.3 1.9-1.7-.9-1.7.9.3-1.9-1.3-1.3 1.8-.3Z"/></svg><span>PAJSK</span></a>
+    <a href="#pautan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4"/></svg><span>Pautan</span></a>
   </nav>
   <div class="kakiSisi">
     <button type="button" id="tema"><svg class="keCerah" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg><svg class="keGelap" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500Z"/></svg><span class="keCerah">Tema cerah</span><span class="keGelap">Tema gelap</span></button>
@@ -33,12 +34,12 @@
 <main>
   <section id="masuk" class="jalur" hidden>
     <form id="borangMasuk">
-      <h1>Pengurusan OPR dan PAJSK</h1>
-      <p>Masukkan PIN guru untuk membuka rekod.</p>
+      <h1>Pengurusan kokurikulum</h1>
+      <p>Masukkan PIN guru untuk urus OPR, PAJSK dan pautan.</p>
       <label for="pin">PIN guru</label>
       <input id="pin" type="password" autocomplete="off" required>
       <p class="ralat" role="alert"></p>
-      <button class="btn">Buka rekod</button>
+      <button class="btn">Masuk</button>
     </form>
   </section>
 
@@ -78,6 +79,12 @@
     <p class="nota">Skor setiap bidang daripada 110: kehadiran 40, jawatan 10, peringkat 20, komitmen 10, khidmat sumbangan 10, pencapaian 20. Jumlah ialah purata dua bidang terbaik campur bonus ekstrakurikulum. Sahkan dengan garis panduan KPM semasa sebelum markah rasmi dimasukkan ke sistem KPM.</p>
   </section>
 
+  <section id="pPautan" class="jalur" hidden>
+    <div class="pitaHal"><h1>Urus pautan</h1><button type="button" class="btn" id="pautanBaru">Tambah button</button></div>
+    <p class="nota atasSenarai">Klik "Ubah" pada mana-mana button, tampal link Google Drive dan simpan. Button kehadiran tiada di sini kerana peratusnya dikira sendiri daripada Google Sheet.</p>
+    <div id="pautanSenarai"></div>
+  </section>
+
   <section id="pBorangPajsk" class="jalur" hidden>
     <div class="pitaHal">
       <button type="button" class="btn kecil" data-kembali>Kembali ke senarai</button>
@@ -97,10 +104,22 @@
     <div class="kumpulan"><button type="button" class="btn kecil" id="ramaiBatal">Batal</button><button class="btn" id="ramaiSimpan">Tambah murid</button></div>
   </form>
 </dialog>
+<dialog id="ubahPautan" aria-labelledby="ubahPautanTajuk">
+  <form id="borangPautan" novalidate autocomplete="off">
+    <h2 id="ubahPautanTajuk"></h2>
+    <div class="medan"><label for="u_tajuk">Nama button</label><input id="u_tajuk" name="tajuk" maxlength="80"></div>
+    <div class="medan"><label for="u_pautan">Link</label><input id="u_pautan" name="pautan" inputmode="url" maxlength="1500" placeholder="https://drive.google.com/..." aria-describedby="u_bantu"><p id="u_bantu">Di Google Drive, klik kanan fail atau folder, pilih Share, tukar kepada "Anyone with the link", kemudian Copy link dan tampal di sini.</p></div>
+    <div class="medan"><label for="u_bahagian">Bahagian</label><select id="u_bahagian" name="bahagian"><option value="Utama">Pautan Utama</option><option value="Aktiviti">Aktiviti Mingguan</option></select></div>
+    <label class="semak"><input type="checkbox" name="papar"> <span>Tunjuk button ini di dashboard</span></label>
+    <p class="ralat" role="alert"></p>
+    <div class="kumpulan"><button type="button" class="btn kecil bahaya" id="pautanPadam">Padam button</button><button type="button" class="btn kecil" id="pautanCuba">Cuba link</button><button type="button" class="btn kecil" id="pautanBatal">Batal</button><button class="btn" id="pautanSimpan">Simpan</button></div>
+  </form>
+</dialog>
 <div id="makluman" role="status"></div>
-<script src="js/config.js?v=19"></script>
-<script src="js/simpanan.js?v=19"></script>
-<script src="js/gerak.js?v=19"></script>
-<script src="js/pengurusan.js?v=19"></script>
+<script src="js/config.js?v=20"></script>
+<script src="js/pautan.js?v=20"></script>
+<script src="js/simpanan.js?v=20"></script>
+<script src="js/gerak.js?v=20"></script>
+<script src="js/pengurusan.js?v=20"></script>
 </body>
 </html>

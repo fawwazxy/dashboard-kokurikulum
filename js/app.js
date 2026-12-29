@@ -373,7 +373,7 @@
   }
 
   /* ---------- Button ---------- */
-  const selamat = u => /^https?:\/\//i.test(u) || /^([\w-]+\.html)?(#[\w-]+)?$/.test(u);
+  const selamat = Pautan.selamat;
   function lukisButang() {
     for (const [bahagian, el] of [['Utama', $('#gridUtama')], ['Aktiviti', $('#gridAktiviti')]]) {
       el.innerHTML = CONFIG.butang.filter(b => b.bahagian === bahagian).map(b => {
@@ -401,7 +401,14 @@
       else CONFIG.butang.push({ bahagian: /aktiviti/i.test(bahagian) ? 'Aktiviti' : 'Utama', tajuk, ikon: 'pautan', pautan });
     }
   }
+  const gunaPautan = rekod => { CONFIG.butang = Pautan.gabung(rekod).filter(b => !b.sembunyi); };
   async function muatPautan() {
+    if (CONFIG.api) {
+      try {
+        const lama = JSON.stringify(Pautan.cache()), baru = await Pautan.ambil();
+        if (JSON.stringify(baru) !== lama) { gunaPautan(baru); lukisButang(); lukisHero(); }
+      } catch { maklum('Senarai pautan terkini tidak dapat dibaca. Pautan terakhir digunakan.'); }
+    }
     if (!CONFIG.sheetPautan) return;
     try {
       const t = await bacaSheet(CONFIG.sheetPautan, { headers: 1, tq: 'select A,B,C' });
@@ -628,7 +635,7 @@
   $$('[data-segar]').forEach(b => b.addEventListener('click', muat));
   $('#cubaLagi').addEventListener('click', muat);
 
-  const nav = $$('.menu a');
+  const nav = $$('.menu a[href^="#"]');
   const pantau = new IntersectionObserver(es => es.forEach(x => {
     if (x.isIntersecting) nav.forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + x.target.id));
   }), { rootMargin: '-16% 0px -83% 0px' });
@@ -645,7 +652,7 @@
   const kiniD = new Date(); $('#hariIni').textContent = `${HARI[kiniD.getDay()]}, ${kiniD.getDate()} ${BULAN_PENUH[kiniD.getMonth()]} ${kiniD.getFullYear()}`;
   $$('[data-sekolah]').forEach(e => { e.textContent = CONFIG.sekolah; });
   $$('[data-tahun]').forEach(e => { e.textContent = CONFIG.tahun; });
-  lukisButang(); lukisSemua(); muatPautan(); muat();
+  gunaPautan(Pautan.cache()); lukisButang(); lukisSemua(); muatPautan(); muat();
 
   Gerak.penanda($('.menu'));
   Gerak.masuk([...$$('.kpi > *'), ...$$('#utama .panel')], { jarak: 55 });

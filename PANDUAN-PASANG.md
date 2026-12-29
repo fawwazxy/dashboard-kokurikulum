@@ -1,13 +1,13 @@
 # Panduan pasang dashboard kokurikulum
 
-## 1. Aktifkan simpanan OPR dan PAJSK
+## 1. Aktifkan simpanan OPR, PAJSK dan pautan
 
 Tanpa langkah ini, pengurusan berjalan dalam mod demo dan rekod hanya ada dalam satu pelayar. Gunakan akaun Google sekolah, kerana rekod dan gambar disimpan dalam Drive akaun itu.
 
-1. Cipta satu Google Sheet kosong, contohnya "Rekod OPR dan PAJSK". **Jangan** kongsi Sheet ini kepada umum.
+1. Cipta satu Google Sheet kosong, contohnya "Rekod Kokurikulum". **Jangan** kongsi Sheet ini kepada umum.
 2. Buka **Extensions > Apps Script**. Padam kod sedia ada, kemudian tampal semua isi `apps-script/Code.gs` dan simpan.
 3. Buka **Project Settings > Script properties**. Tambah property bernama `PIN` dengan nilai PIN guru (sekurang-kurangnya 6 aksara, elakkan nombor mudah seperti 123456).
-4. Kembali ke Editor, pilih fungsi `sediakan` dan klik **Run**. Google akan meminta kebenaran untuk Sheet dan Drive. Tab `OPR` dan `PAJSK` akan muncul dalam Sheet.
+4. Kembali ke Editor, pilih fungsi `sediakan` dan klik **Run**. Google akan meminta kebenaran untuk Sheet dan Drive. Tab `OPR`, `PAJSK` dan `PAUTAN` akan muncul dalam Sheet.
 5. Klik **Deploy > New deployment**, pilih **Web app**, kemudian tetapkan:
    - Execute as: **Me**
    - Who has access: **Anyone**
@@ -16,11 +16,19 @@ Tanpa langkah ini, pengurusan berjalan dalam mod demo dan rekod hanya ada dalam 
 
 Jika `Code.gs` diubah kemudian, pilih **Deploy > Manage deployments > Edit > New version** supaya URL kekal sama.
 
-## 2. Pautan button melalui Google Sheet
+## 2. Tukar pautan button
 
-1. Muat naik `templat-pautan.xlsx` ke Google Drive dan kongsi sebagai "Anyone with the link", Viewer.
-2. Salin ID helaian (teks antara `/d/` dan `/edit`) ke `sheetPautan` dalam `js/config.js`.
-3. Selepas itu, klien hanya perlu tampal pautan dalam helaian tersebut.
+Selepas bahagian 1 siap, klien boleh urus pautan sendiri tanpa sentuh kod:
+
+1. Buka dashboard dan klik **Urus pautan**, kemudian masukkan PIN guru.
+2. Klik **Masukkan link** atau **Ubah** pada button yang dikehendaki.
+3. Tampal link Google Drive dan klik **Simpan**. Semua guru akan nampak link baharu apabila dashboard dibuka semula.
+
+Halaman yang sama boleh tambah button baharu, tukar nama button, dan sembunyikan button. Rekodnya disimpan dalam tab `PAUTAN`. Senarai pautan ini boleh dibaca umum kerana ia memang dipaparkan di dashboard. OPR dan PAJSK tetap memerlukan PIN.
+
+Selagi bahagian 1 belum dibuat, perubahan hanya kelihatan dalam pelayar yang mengubahnya.
+
+Cara lain tanpa Apps Script: muat naik `templat-pautan.xlsx` ke Google Drive, kongsi sebagai "Anyone with the link" (Viewer), dan salin ID helaian ke `sheetPautan` dalam `js/config.js`. Pilih satu cara sahaja.
 
 ## 3. Letak online
 
