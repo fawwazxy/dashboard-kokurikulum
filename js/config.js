@@ -52,7 +52,7 @@ const CONFIG = {
      pautan: '#takwim'   -> pergi ke bahagian dalam dashboard
      kehadiran: 'UB'     -> buka analisis peratus kehadiran */
   butang: [
-    { bahagian: 'Utama', tajuk: 'Tugasan Setiap Guru', ikon: 'senarai', pautan: '' },
+    { bahagian: 'Utama', tajuk: 'Tugasan Setiap Guru', ikon: 'senarai', pautan: 'analisis-guru.html' },
     { bahagian: 'Utama', tajuk: 'Tugasan Keseluruhan Guru', ikon: 'orang', pautan: '' },
     { bahagian: 'Utama', tajuk: 'Takwim Kokurikulum', ikon: 'kalendar', pautan: '#takwim' },
     { bahagian: 'Utama', tajuk: 'Buku Pengurusan Kokurikulum', ikon: 'buku', pautan: '' },
